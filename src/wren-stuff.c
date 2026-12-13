@@ -1,4 +1,5 @@
 #include "wren.h"
+#include "raylib.h"
 #include "stdio.h"
 
 static void writeFn(WrenVM* vm, const char* text)
@@ -49,4 +50,14 @@ void initWrenVM() {
     }
 
     wrenFreeVM(vm);
+}
+
+char* loadWrenScript(const char *fileName) {
+    if (!FileExists(fileName)) {
+        printf("File %s does not exist", fileName);
+        return 1;
+    }
+    char* fileText = LoadFileText(fileName);
+    printf("%s", fileText);
+    return 0;
 }

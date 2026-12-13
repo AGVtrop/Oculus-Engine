@@ -3,3 +3,4 @@ void errorFn(WrenVM* vm, WrenErrorType errorType,
              const char* msg);
 
 void initWrenVM();
+int loadWrenScript();
