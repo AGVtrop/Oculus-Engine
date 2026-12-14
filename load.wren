@@ -1,5 +1,5 @@
 class GameEngine {
-  static update(elapsedTime) {
-     print("file loaded :D ", elapsedTime)
+  static main(elapsedTime) {
+     System.print("niga")
   }
 }

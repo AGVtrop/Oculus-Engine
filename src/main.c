@@ -7,18 +7,26 @@ int main() {
 
 
 
-  // const int screenWidth = 800;
-  // const int screenHeight = 600;
-  // InitWindow(screenWidth, screenHeight, "Raylib basic window");
-  // SetTargetFPS(60);
-  // while (!WindowShouldClose()) {
-  //   BeginDrawing();
-  //   ClearBackground(RAYWHITE);
-  //   DrawText("It works!", 20, 20, 20, BLACK);
-  //   EndDrawing();
-  // }
-  // CloseWindow();
-  initWrenVM();
-  loadWrenScript("load.wren");
-  return 0;
+    char* script = loadWrenScript("load.wren");
+    WrenVM* vm = initWrenVM("main", script);
+    WrenHandle* mainClass = initGameLoop(vm);
+
+
+
+    const int screenwidth = 800;
+    const int screenheight = 600;
+    SetTraceLogLevel(LOG_ERROR);
+    InitWindow(screenwidth, screenheight, "raylib basic window");
+    SetTargetFPS(60);
+    while (!WindowShouldClose()) {
+        runGameMainLoop(vm, mainClass);
+
+        BeginDrawing();
+        ClearBackground(RAYWHITE);
+        DrawText("it works!", 20, 20, 20, BLACK);
+        EndDrawing();
+    }
+    CloseWindow();
+    wrenFreeVM(vm);
+    return 0;
 }

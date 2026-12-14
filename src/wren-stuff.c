@@ -28,17 +28,14 @@ void errorFn(WrenVM* vm, WrenErrorType errorType,
   }
 }
 
-void initWrenVM() {
+WrenVM* initWrenVM(char* module, char* source) {
     WrenConfiguration config;
     wrenInitConfiguration(&config);
       config.writeFn = &writeFn;
       config.errorFn = &errorFn;
     WrenVM* vm = wrenNewVM(&config);
 
-    const char* module = "main";
-    const char* script = "System.print(\"I am running in a VM!\")";
-
-    WrenInterpretResult result = wrenInterpret(vm, module, script);
+    WrenInterpretResult result = wrenInterpret(vm, module, source);
 
     switch (result) {
       case WREN_RESULT_COMPILE_ERROR:
@@ -46,18 +43,47 @@ void initWrenVM() {
       case WREN_RESULT_RUNTIME_ERROR:
         { printf("Runtime Error!\n"); } break;
       case WREN_RESULT_SUCCESS:
-        { printf("Success!\n"); } break;
+          break;
     }
 
-    wrenFreeVM(vm);
+    return vm;
 }
 
 char* loadWrenScript(const char *fileName) {
     if (!FileExists(fileName)) {
         printf("File %s does not exist", fileName);
-        return 1;
     }
     char* fileText = LoadFileText(fileName);
-    printf("%s", fileText);
-    return 0;
+    return fileText;
+}
+
+WrenHandle* initGameLoop(WrenVM* vm) {
+    // Load the class into slot 0.
+    wrenEnsureSlots(vm, 1);
+    wrenGetVariable(vm, "main", "GameEngine", 0);
+    WrenHandle* gameEngineClass = wrenGetSlotHandle(vm, 0);
+    return gameEngineClass;
+}
+
+int runGameMainLoop(WrenVM* vm, WrenHandle* gameEngineClass) {
+    WrenHandle* mainFunction = wrenMakeCallHandle(vm, "main(_)");
+    wrenSetSlotHandle(vm, 0, gameEngineClass);
+    wrenSetSlotDouble(vm, 1, GetTime());
+
+
+
+    WrenInterpretResult result = wrenCall(vm, mainFunction);
+
+    switch (result) {
+      case WREN_RESULT_COMPILE_ERROR:
+        { printf("Compile Error!\n"); } break;
+        return 1;
+      case WREN_RESULT_RUNTIME_ERROR:
+        { printf("Runtime Error!\n"); } break;
+        return 1;
+      case WREN_RESULT_SUCCESS:
+        break;
+        return 0;
+    }
+    return 1;
 }
