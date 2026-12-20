@@ -2,6 +2,7 @@
 #include "raylib.h"
 #include "stdio.h"
 #include <string.h>
+#include "foreign-classes.h"
 
 static void writeFn(WrenVM* vm, const char* text)
 {
@@ -80,9 +81,34 @@ void mathAdd(WrenVM* vm)
 
 static void customPrint(WrenVM* vm) {
     const char* string = wrenGetSlotString(vm, 1);
-    printf("printing from C %s", string);
+    printf("printing from C: %s\n", string);
 
 }
+
+
+
+
+WrenForeignClassMethods bindForeignClass(
+    WrenVM* vm, const char* module, const char* className)
+{
+  WrenForeignClassMethods methods;
+
+  if (strcmp(className, "GameEngine") == 0)
+  {
+    methods.allocate = vector2Allocate;
+    //methods.finalize = vector2Finalize; # theres a compilation error with a function that does nothing, so nothing needs to be fixed
+  }
+  else
+  {
+    // Unknown class.
+    methods.allocate = NULL;
+    methods.finalize = NULL;
+  }
+
+  return methods;
+}
+
+
 
 WrenForeignMethodFn bindForeignMethod(
     WrenVM* vm,
@@ -99,7 +125,21 @@ WrenForeignMethodFn bindForeignMethod(
       {
         return mathAdd; // C function for Math.add(_,_).
       }
+      if (isStatic && strcmp(signature, "customPrint(_,_)") == 0)
+      {
+        return &customPrint; // C function for Math.add(_,_).
+      }
       // Other foreign methods on Math...
+    }
+    if (strcmp(className, "Vector2") == 0) {
+        if (isStatic && strcmp(signature, "x") == 0)
+        {
+            return &vector2GetX;
+        }
+        if (isStatic && strcmp(signature, "y") == 0)
+        {
+            return &vector2GetY;
+        }
     }
     // Other classes in main...
   }
@@ -112,6 +152,7 @@ WrenVM* initWrenVM(char* module, char* source) {
       config.writeFn = &writeFn;
       config.errorFn = &errorFn;
       config.bindForeignMethodFn = &bindForeignMethod;
+      //config.bindForeignClassFn = bindForeignClass;
     WrenVM* vm = wrenNewVM(&config);
 
     WrenInterpretResult result = wrenInterpret(vm, module, source);

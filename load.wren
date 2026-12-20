@@ -1,10 +1,7 @@
 class GameEngine {
   static main(elapsedTime) {
+    var vec = Vector2.new(1, 2)
 
-    var x = add(1, 2)
-    System.print(x)
-
-    //System.print(elapsedTime)
   }
   foreign static customPrint(string)
   foreign static add(a, b)
