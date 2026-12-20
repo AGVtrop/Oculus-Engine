@@ -1,6 +1,7 @@
 #include "wren.h"
 #include "raylib.h"
 #include "stdio.h"
+#include <string.h>
 
 static void writeFn(WrenVM* vm, const char* text)
 {
@@ -28,26 +29,8 @@ void errorFn(WrenVM* vm, WrenErrorType errorType,
   }
 }
 
-WrenVM* initWrenVM(char* module, char* source) {
-    WrenConfiguration config;
-    wrenInitConfiguration(&config);
-      config.writeFn = &writeFn;
-      config.errorFn = &errorFn;
-    WrenVM* vm = wrenNewVM(&config);
 
-    WrenInterpretResult result = wrenInterpret(vm, module, source);
 
-    switch (result) {
-      case WREN_RESULT_COMPILE_ERROR:
-        { printf("Compile Error!\n"); } break;
-      case WREN_RESULT_RUNTIME_ERROR:
-        { printf("Runtime Error!\n"); } break;
-      case WREN_RESULT_SUCCESS:
-          break;
-    }
-
-    return vm;
-}
 
 char* loadWrenScript(const char *fileName) {
     if (!FileExists(fileName)) {
@@ -68,7 +51,7 @@ WrenHandle* initGameLoop(WrenVM* vm) {
 int runGameMainLoop(WrenVM* vm, WrenHandle* gameEngineClass) {
     WrenHandle* mainFunction = wrenMakeCallHandle(vm, "main(_)");
     wrenSetSlotHandle(vm, 0, gameEngineClass);
-    wrenSetSlotDouble(vm, 1, GetTime());
+    wrenSetSlotDouble(vm, 1, GetFrameTime());
 
 
 
@@ -86,4 +69,61 @@ int runGameMainLoop(WrenVM* vm, WrenHandle* gameEngineClass) {
         return 0;
     }
     return 1;
+}
+
+void mathAdd(WrenVM* vm)
+{
+  double a = wrenGetSlotDouble(vm, 1);
+  double b = wrenGetSlotDouble(vm, 2);
+  wrenSetSlotDouble(vm, 0, a + b);
+}
+
+static void customPrint(WrenVM* vm) {
+    const char* string = wrenGetSlotString(vm, 1);
+    printf("printing from C %s", string);
+
+}
+
+WrenForeignMethodFn bindForeignMethod(
+    WrenVM* vm,
+    const char* module,
+    const char* className,
+    bool isStatic,
+    const char* signature)
+{
+  if (strcmp(module, "main") == 0)
+  {
+    if (strcmp(className, "GameEngine") == 0)
+    {
+      if (isStatic && strcmp(signature, "add(_,_)") == 0)
+      {
+        return mathAdd; // C function for Math.add(_,_).
+      }
+      // Other foreign methods on Math...
+    }
+    // Other classes in main...
+  }
+  // Other modules...
+}
+
+WrenVM* initWrenVM(char* module, char* source) {
+    WrenConfiguration config;
+    wrenInitConfiguration(&config);
+      config.writeFn = &writeFn;
+      config.errorFn = &errorFn;
+      config.bindForeignMethodFn = &bindForeignMethod;
+    WrenVM* vm = wrenNewVM(&config);
+
+    WrenInterpretResult result = wrenInterpret(vm, module, source);
+
+    switch (result) {
+      case WREN_RESULT_COMPILE_ERROR:
+        { printf("Compile Error!\n"); } break;
+      case WREN_RESULT_RUNTIME_ERROR:
+        { printf("Runtime Error!\n"); } break;
+      case WREN_RESULT_SUCCESS:
+          break;
+    }
+
+    return vm;
 }

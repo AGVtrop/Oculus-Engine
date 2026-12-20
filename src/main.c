@@ -17,9 +17,12 @@ int main() {
     const int screenheight = 600;
     SetTraceLogLevel(LOG_ERROR);
     InitWindow(screenwidth, screenheight, "raylib basic window");
-    SetTargetFPS(60);
+    //SetTargetFPS(60);
     while (!WindowShouldClose()) {
-        runGameMainLoop(vm, mainClass);
+        if (!runGameMainLoop(vm, mainClass)) {
+            // make it do sometihng
+        }
+
 
         BeginDrawing();
         ClearBackground(RAYWHITE);
