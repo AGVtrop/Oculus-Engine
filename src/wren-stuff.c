@@ -35,7 +35,7 @@ void errorFn(WrenVM* vm, WrenErrorType errorType,
 
 char* loadWrenScript(const char *fileName) {
     if (!FileExists(fileName)) {
-        printf("File %s does not exist", fileName);
+        printf("File %s does not exist\n", fileName);
     }
     char* fileText = LoadFileText(fileName);
     return fileText;
@@ -108,6 +108,8 @@ WrenForeignClassMethods bindForeignClass(
   return methods;
 }
 
+
+
 char* findModule(const char* moduleName) {
 
     char findName[256];
@@ -115,9 +117,13 @@ char* findModule(const char* moduleName) {
     if (strcmp("engine/Vector2", moduleName) == 0) {
         return loadWrenScript(findName);
     }
-    printf("could not find module %s\n", moduleName);
+    if (FileExists(findName)) {
+        return loadWrenScript(findName);
+    }
     return NULL;
 }
+
+
 
 WrenLoadModuleResult myLoadModule(WrenVM* vm, const char* name) {
   WrenLoadModuleResult result = {0};

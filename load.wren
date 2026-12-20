@@ -1,4 +1,5 @@
 import "engine/Vector2"
+import "game-code/import-me"
 
 class GameEngine {
   static main(elapsedTime) {
