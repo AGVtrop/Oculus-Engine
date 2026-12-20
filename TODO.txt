@@ -1,0 +1,5 @@
+error proof:
+    loading wren files; if none are found it should return NULL
+
+could be made better:
+    load all wren foreign class definitions as separate files -> findModule

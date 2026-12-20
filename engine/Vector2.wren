@@ -1,5 +1,6 @@
+System.print("Vector2 loaded from wren")
 foreign class Vector2 {
-  construct new(x, y)
+  construct new(x, y) {}
   foreign x
   foreign y
   foreign x = (x)

@@ -108,6 +108,24 @@ WrenForeignClassMethods bindForeignClass(
   return methods;
 }
 
+char* findModule(const char* moduleName) {
+
+    char findName[256];
+    snprintf(findName, 200, "%s.wren", moduleName);
+    if (strcmp("engine/Vector2", moduleName) == 0) {
+        return loadWrenScript(findName);
+    }
+    printf("could not find module %s\n", moduleName);
+    return NULL;
+}
+
+WrenLoadModuleResult myLoadModule(WrenVM* vm, const char* name) {
+  WrenLoadModuleResult result = {0};
+
+    result.source = findModule(name);
+  return result;
+}
+
 
 
 WrenForeignMethodFn bindForeignMethod(
@@ -153,15 +171,16 @@ WrenVM* initWrenVM(char* module, char* source) {
       config.errorFn = &errorFn;
       config.bindForeignMethodFn = &bindForeignMethod;
       //config.bindForeignClassFn = bindForeignClass;
+      config.loadModuleFn = &myLoadModule;
     WrenVM* vm = wrenNewVM(&config);
 
     WrenInterpretResult result = wrenInterpret(vm, module, source);
 
     switch (result) {
       case WREN_RESULT_COMPILE_ERROR:
-        { printf("Compile Error!\n"); } break;
+         break;
       case WREN_RESULT_RUNTIME_ERROR:
-        { printf("Runtime Error!\n"); } break;
+         break;
       case WREN_RESULT_SUCCESS:
           break;
     }
