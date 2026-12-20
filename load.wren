@@ -1,9 +1,9 @@
 import "engine/Vector2"
-import "game-code/import-me"
 
 class GameEngine {
   static main(elapsedTime) {
-    //var vector = Vector2.new(1, 2)
+    var vector = Vector2.new(1, 2)
+    //System.print(Vector2)
 
   }
   foreign static customPrint(string)

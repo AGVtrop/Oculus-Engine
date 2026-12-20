@@ -20,9 +20,9 @@ int main() {
     //SetTargetFPS(60);
     while (!WindowShouldClose()) {
         if (!runGameMainLoop(vm, mainClass)) {
-            DrawFPS(0, 0);
-            // make it do sometihng
+            // make it do sometihng, crash
         }
+        DrawFPS(0, 0);
 
 
         BeginDrawing();

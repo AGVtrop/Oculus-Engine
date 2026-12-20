@@ -51,6 +51,7 @@ WrenHandle* initGameLoop(WrenVM* vm) {
 
 int runGameMainLoop(WrenVM* vm, WrenHandle* gameEngineClass) {
     WrenHandle* mainFunction = wrenMakeCallHandle(vm, "main(_)");
+    wrenEnsureSlots(vm, 1);
     wrenSetSlotHandle(vm, 0, gameEngineClass);
     wrenSetSlotDouble(vm, 1, GetFrameTime());
 
@@ -93,7 +94,8 @@ WrenForeignClassMethods bindForeignClass(
 {
   WrenForeignClassMethods methods;
 
-  if (strcmp(className, "GameEngine") == 0)
+  printf("binding class %s\n", className);
+  if (strcmp(className, "Vector2") == 0)
   {
     methods.allocate = vector2Allocate;
     //methods.finalize = vector2Finalize; # theres a compilation error with a function that does nothing, so nothing needs to be fixed
@@ -155,17 +157,21 @@ WrenForeignMethodFn bindForeignMethod(
       }
       // Other foreign methods on Math...
     }
-    if (strcmp(className, "Vector2") == 0) {
-        if (isStatic && strcmp(signature, "x") == 0)
-        {
-            return &vector2GetX;
-        }
-        if (isStatic && strcmp(signature, "y") == 0)
-        {
-            return &vector2GetY;
-        }
-    }
     // Other classes in main...
+  }
+  if (strcmp(module, "Vector2") == 0)
+  {
+      if (strcmp(className, "Vector2") == 0) {
+          printf("binding methods for Vector2\n");
+          if (isStatic && strcmp(signature, "x") == 0)
+          {
+              return &vector2GetX;
+          }
+          if (isStatic && strcmp(signature, "y") == 0)
+          {
+              return &vector2GetY;
+          }
+      }
   }
   // Other modules...
 }
@@ -176,7 +182,7 @@ WrenVM* initWrenVM(char* module, char* source) {
       config.writeFn = &writeFn;
       config.errorFn = &errorFn;
       config.bindForeignMethodFn = &bindForeignMethod;
-      //config.bindForeignClassFn = bindForeignClass;
+      config.bindForeignClassFn = &bindForeignClass;
       config.loadModuleFn = &myLoadModule;
     WrenVM* vm = wrenNewVM(&config);
 
