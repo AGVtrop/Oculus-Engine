@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include "wren.h"
 #include "raylib.h"
 #include "foreign-classes.h"
@@ -8,7 +9,7 @@ void vector2Allocate(WrenVM* vm) {
     vector -> y = wrenGetSlotDouble(vm, 2);
 }
 
-void vector2Finalize();
+void vector2Finalize() { }
 
 void vector2GetX(WrenVM* vm) {
     Vector2* vector = wrenSetSlotNewForeign(vm, 0, 0, sizeof(Vector2));

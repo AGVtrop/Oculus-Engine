@@ -45,21 +45,14 @@ char* loadWrenScript(const char *fileName) {
 }
 
 WrenHandle* initGameLoop(WrenVM* vm) {
-    // Load the class into slot 0.
-    wrenEnsureSlots(vm, 1);
-    wrenGetVariable(vm, "main", "Game", 0);
-    mainClassHandle = wrenGetSlotHandle(vm, 0);
-    wrenSetSlotHandle(vm, 0, mainClassHandle);
-    mainLoopHandle = wrenMakeCallHandle(vm, "main(_)");
-    return mainClassHandle;
 }
 
-int runGameMainLoop(WrenVM* vm, WrenHandle* mainHandle) {
+int runGameMainLoop(WrenVM* vm) {
     wrenEnsureSlots(vm, 2);
     wrenSetSlotHandle(vm, 0, mainClassHandle);
     wrenSetSlotDouble(vm, 1, GetFrameTime());
 
-    WrenInterpretResult result = wrenCall(vm, mainHandle);
+    WrenInterpretResult result = wrenCall(vm, mainLoopHandle);
 
 
     switch (result) {
@@ -97,11 +90,10 @@ WrenForeignClassMethods bindForeignClass(
 {
   WrenForeignClassMethods methods;
 
-  printf("binding class %s\n", className);
   if (strcmp(className, "Vector2") == 0)
   {
     methods.allocate = vector2Allocate;
-    //methods.finalize = vector2Finalize; # theres a compilation error with a function that does nothing, so nothing needs to be fixed
+    methods.finalize = vector2Finalize;
   }
   else
   {
@@ -146,15 +138,16 @@ WrenForeignMethodFn bindForeignMethod(
     bool isStatic,
     const char* signature)
 {
+    printf("binding %s.%s for %s\n",className, signature, module);
   if (strcmp(module, "main") == 0)
   {
-    if (strcmp(className, "GameEngine") == 0)
+    if (strcmp(className, "Game") == 0)
     {
       if (isStatic && strcmp(signature, "add(_,_)") == 0)
       {
-        return mathAdd; // C function for Math.add(_,_).
+        return &mathAdd; // C function for Math.add(_,_).
       }
-      if (isStatic && strcmp(signature, "customPrint(_,_)") == 0)
+      if (isStatic && strcmp(signature, "customPrint(_)") == 0)
       {
         return &customPrint; // C function for Math.add(_,_).
       }
@@ -165,7 +158,6 @@ WrenForeignMethodFn bindForeignMethod(
   if (strcmp(module, "Vector2") == 0)
   {
       if (strcmp(className, "Vector2") == 0) {
-          printf("binding methods for Vector2\n");
           if (isStatic && strcmp(signature, "x") == 0)
           {
               return &vector2GetX;
@@ -176,6 +168,7 @@ WrenForeignMethodFn bindForeignMethod(
           }
       }
   }
+  printf("couldn't bind %s.%s for %s", className,signature, module);
   // Other modules...
 }
 
@@ -191,14 +184,18 @@ WrenVM* initWrenVM(char* module, char* source) {
 
     WrenInterpretResult result = wrenInterpret(vm, module, source);
 
-    switch (result) {
-      case WREN_RESULT_COMPILE_ERROR:
-         break;
-      case WREN_RESULT_RUNTIME_ERROR:
-         break;
-      case WREN_RESULT_SUCCESS:
-          break;
+    if (result != WREN_RESULT_SUCCESS) {
+        printf("Wren failed compiling");
+        // do something
     }
 
+
+    //init game loop
+    // Load the class into slot 0.
+    wrenEnsureSlots(vm, 1);
+    wrenGetVariable(vm, "main", "Game", 0);
+    mainClassHandle = wrenGetSlotHandle(vm, 0);
+    wrenSetSlotHandle(vm, 0, mainClassHandle);
+    mainLoopHandle = wrenMakeCallHandle(vm, "main(_)");
     return vm;
 }
