@@ -4,6 +4,9 @@
 #include <string.h>
 #include "foreign-classes.h"
 
+static WrenHandle* mainClassHandle = NULL;
+static WrenHandle* mainLoopHandle = NULL;
+
 static void writeFn(WrenVM* vm, const char* text)
 {
   printf("%s", text);
@@ -44,27 +47,27 @@ char* loadWrenScript(const char *fileName) {
 WrenHandle* initGameLoop(WrenVM* vm) {
     // Load the class into slot 0.
     wrenEnsureSlots(vm, 1);
-    wrenGetVariable(vm, "main", "GameEngine", 0);
-    WrenHandle* gameEngineClass = wrenGetSlotHandle(vm, 0);
-    return gameEngineClass;
+    wrenGetVariable(vm, "main", "Game", 0);
+    mainClassHandle = wrenGetSlotHandle(vm, 0);
+    wrenSetSlotHandle(vm, 0, mainClassHandle);
+    mainLoopHandle = wrenMakeCallHandle(vm, "main(_)");
+    return mainClassHandle;
 }
 
-int runGameMainLoop(WrenVM* vm, WrenHandle* gameEngineClass) {
-    WrenHandle* mainFunction = wrenMakeCallHandle(vm, "main(_)");
-    wrenEnsureSlots(vm, 1);
-    wrenSetSlotHandle(vm, 0, gameEngineClass);
+int runGameMainLoop(WrenVM* vm, WrenHandle* mainHandle) {
+    wrenEnsureSlots(vm, 2);
+    wrenSetSlotHandle(vm, 0, mainClassHandle);
     wrenSetSlotDouble(vm, 1, GetFrameTime());
 
+    WrenInterpretResult result = wrenCall(vm, mainHandle);
 
-
-    WrenInterpretResult result = wrenCall(vm, mainFunction);
 
     switch (result) {
       case WREN_RESULT_COMPILE_ERROR:
-        { printf("Compile Error!\n"); } break;
+        break;
         return 1;
       case WREN_RESULT_RUNTIME_ERROR:
-        { printf("Runtime Error!\n"); } break;
+        break;
         return 1;
       case WREN_RESULT_SUCCESS:
         break;

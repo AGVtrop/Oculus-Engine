@@ -9,7 +9,7 @@ int main() {
 
     char* script = loadWrenScript("load.wren");
     WrenVM* vm = initWrenVM("main", script);
-    WrenHandle* mainClass = initGameLoop(vm);
+    WrenHandle* mainHandle = initGameLoop(vm);
 
 
 
@@ -19,7 +19,7 @@ int main() {
     InitWindow(screenwidth, screenheight, "raylib basic window");
     //SetTargetFPS(60);
     while (!WindowShouldClose()) {
-        if (!runGameMainLoop(vm, mainClass)) {
+        if (!runGameMainLoop(vm, mainHandle)) {
             // make it do sometihng, crash
         }
         DrawFPS(0, 0);
