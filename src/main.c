@@ -18,7 +18,10 @@ int main() {
     InitWindow(screenwidth, screenheight, "raylib basic window");
     //SetTargetFPS(60);
     while (!WindowShouldClose()) {
-        if (!runGameMainLoop(vm)) {
+        if (runGameMainLoop(vm)) {
+            CloseWindow();
+            wrenFreeVM(vm);
+            return 1;
             // make it do sometihng, crash
         }
         DrawFPS(0, 0);

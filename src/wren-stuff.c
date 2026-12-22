@@ -44,10 +44,8 @@ char* loadWrenScript(const char *fileName) {
     return fileText;
 }
 
-WrenHandle* initGameLoop(WrenVM* vm) {
-}
 
-int runGameMainLoop(WrenVM* vm) {
+bool runGameMainLoop(WrenVM* vm) {
     wrenEnsureSlots(vm, 2);
     wrenSetSlotHandle(vm, 0, mainClassHandle);
     wrenSetSlotDouble(vm, 1, GetFrameTime());
@@ -58,15 +56,15 @@ int runGameMainLoop(WrenVM* vm) {
     switch (result) {
       case WREN_RESULT_COMPILE_ERROR:
         break;
-        return 1;
+        return false;
       case WREN_RESULT_RUNTIME_ERROR:
         break;
-        return 1;
+        return false;
       case WREN_RESULT_SUCCESS:
         break;
-        return 0;
+        return true;
     }
-    return 1;
+    return false;
 }
 
 void mathAdd(WrenVM* vm)
@@ -77,6 +75,7 @@ void mathAdd(WrenVM* vm)
 }
 
 static void customPrint(WrenVM* vm) {
+    wrenEnsureSlots(vm, 1);
     const char* string = wrenGetSlotString(vm, 1);
     printf("printing from C: %s\n", string);
 
@@ -92,12 +91,14 @@ WrenForeignClassMethods bindForeignClass(
 
   if (strcmp(className, "Vector2") == 0)
   {
+    printf("bind class %s\n", className);
     methods.allocate = vector2Allocate;
     methods.finalize = vector2Finalize;
   }
   else
   {
     // Unknown class.
+    printf("could'nt bind class %s\n", className);
     methods.allocate = NULL;
     methods.finalize = NULL;
   }
@@ -138,7 +139,7 @@ WrenForeignMethodFn bindForeignMethod(
     bool isStatic,
     const char* signature)
 {
-    printf("binding %s.%s for %s\n",className, signature, module);
+    printf("binding %s.%s for %s signature: %s\n",className, signature, module, signature);
   if (strcmp(module, "main") == 0)
   {
     if (strcmp(className, "Game") == 0)
@@ -155,21 +156,30 @@ WrenForeignMethodFn bindForeignMethod(
     }
     // Other classes in main...
   }
-  if (strcmp(module, "Vector2") == 0)
+  if (strcmp(module, "engine/Vector2") == 0)
   {
       if (strcmp(className, "Vector2") == 0) {
-          if (isStatic && strcmp(signature, "x") == 0)
+          if (!isStatic && strcmp(signature, "x") == 0)
           {
               return &vector2GetX;
           }
-          if (isStatic && strcmp(signature, "y") == 0)
+          if (!isStatic && strcmp(signature, "y") == 0)
+          {
+              return &vector2GetY;
+          }
+          if (!isStatic && strcmp(signature, "x=(_)") == 0)
+          {
+              return &vector2GetX;
+          }
+          if (!isStatic && strcmp(signature, "y=(_)") == 0)
           {
               return &vector2GetY;
           }
       }
   }
-  printf("couldn't bind %s.%s for %s", className,signature, module);
   // Other modules...
+  printf("couldn't bind %s.%s for %s\n", className,signature, module);
+  return NULL;
 }
 
 WrenVM* initWrenVM(char* module, char* source) {
@@ -185,7 +195,7 @@ WrenVM* initWrenVM(char* module, char* source) {
     WrenInterpretResult result = wrenInterpret(vm, module, source);
 
     if (result != WREN_RESULT_SUCCESS) {
-        printf("Wren failed compiling");
+        printf("Wren failed compiling\n");
         // do something
     }
 
