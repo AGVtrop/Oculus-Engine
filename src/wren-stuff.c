@@ -169,11 +169,11 @@ WrenForeignMethodFn bindForeignMethod(
           }
           if (!isStatic && strcmp(signature, "x=(_)") == 0)
           {
-              return &vector2GetX;
+              return &vector2SetX;
           }
           if (!isStatic && strcmp(signature, "y=(_)") == 0)
           {
-              return &vector2GetY;
+              return &vector2SetY;
           }
       }
   }

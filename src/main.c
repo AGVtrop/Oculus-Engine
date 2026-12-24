@@ -21,7 +21,7 @@ int main() {
         if (runGameMainLoop(vm)) {
             CloseWindow();
             wrenFreeVM(vm);
-            return 1;
+            printf("close window");
             // make it do sometihng, crash
         }
         DrawFPS(0, 0);
