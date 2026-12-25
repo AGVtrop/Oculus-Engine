@@ -2,8 +2,8 @@
 #include "raylib.h"
 #include "stdio.h"
 #include <string.h>
-#include "foreign-classes.h"
-#include "bindings.c"
+//#include "foreign-classes.h"
+#include "bindings.h"
 
 static WrenHandle* mainClassHandle = NULL;
 static WrenHandle* mainLoopHandle = NULL;
@@ -93,7 +93,7 @@ WrenForeignClassMethods bindForeignClass(
   if (strcmp(className, "Vector2") == 0)
   {
     printf("bind class %s\n", className);
-    methods.allocate = vector2Allocate;
+    methods.allocate = Vector2Allocate;
     //methods.finalize = vector2Finalize;
   }
   else
@@ -162,20 +162,22 @@ WrenForeignMethodFn bindForeignMethod(
       if (strcmp(className, "Vector2") == 0) {
           if (!isStatic && strcmp(signature, "x") == 0)
           {
-              return &vector2GetX;
+              return &Vector2GetX;
           }
           if (!isStatic && strcmp(signature, "y") == 0)
           {
-              return &vector2GetY;
+              return &Vector2GetY;
           }
+          /*
           if (!isStatic && strcmp(signature, "x=(_)") == 0)
           {
-              return &vector2SetX;
+              return &Vector2SetX;
           }
           if (!isStatic && strcmp(signature, "y=(_)") == 0)
           {
-              return &vector2SetY;
+              return &Vector2SetY;
           }
+          */
       }
   }
   // Other modules...
