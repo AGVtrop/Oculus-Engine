@@ -30,7 +30,7 @@ with open("raylib/tools/rlparser/output/raylib_api.json", "r") as file:
         c_allocate = f"""void {s["name"]}Allocate(WrenVM* vm) {{
     {s["name"]}* {s["name"].lower()} = wrenSetSlotNewForeign(vm, 0, 0, sizeof({s["name"]}));
 """
-        include_code = f"void {s["name"]}Allocate(WrenVM* vm) {{ }}\n"
+        include_code = f"\nvoid {s["name"]}Allocate(WrenVM* vm);\n"
         c_getset = ""
 
         made_allocation = False
@@ -47,7 +47,7 @@ foreign {f["name"]} = ({f["name"]})
     wrenSetSlot{wren_data_types[f["type"]].capitalize()}(vm, 0, {s["name"].lower()} -> {f["name"]});
 }}
 """
-                include_code += f"void {s["name"]}Get{f["name"].capitalize()}(WrenVM* vm) {{ }}\n"
+                include_code += f"void {s["name"]}Get{f["name"].capitalize()}(WrenVM* vm);\n"
                 if not made_allocation:
                     for j in range(len(data["structs"][i]["fields"])):
                         c_allocate += f"    {s["name"].lower()} -> {f["name"]} = wrenGetSlot{wren_data_types[f["type"]].capitalize()}(vm, {j + 1});\n"

@@ -1,4 +1,4 @@
-import "engine/Vector2" for Vector2
+//import "engine/Vector2" for Vector2
 
 class Game {
   static main(elapsedTime) {
