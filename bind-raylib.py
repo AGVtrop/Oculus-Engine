@@ -21,7 +21,8 @@ with open("raylib/tools/rlparser/output/raylib_api.json", "r") as file:
   foreign {f["name"]}
   foreign {f["name"]} = ({f["name"]})
 """
-
+        string += f"  construct new({", ".join([n for n in field_names[:-1]])}"
+        string += f", {field_names[-1]})\n"
         string += "}\n\n"
         bindings.append(string)
 

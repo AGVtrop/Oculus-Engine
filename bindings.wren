@@ -1,4 +1,4 @@
-class Vector2 {
+foreign class Vector2 {
   // Vector2, 2 components
   // Vector x component
   foreign x
@@ -6,9 +6,10 @@ class Vector2 {
   // Vector y component
   foreign y
   foreign y = (y)
+  construct new(x, y)
 }
 
-class Vector3 {
+foreign class Vector3 {
   // Vector3, 3 components
   // Vector x component
   foreign x
@@ -19,9 +20,10 @@ class Vector3 {
   // Vector z component
   foreign z
   foreign z = (z)
+  construct new(x, y, z)
 }
 
-class Vector4 {
+foreign class Vector4 {
   // Vector4, 4 components
   // Vector x component
   foreign x
@@ -35,9 +37,10 @@ class Vector4 {
   // Vector w component
   foreign w
   foreign w = (w)
+  construct new(x, y, z, w)
 }
 
-class Matrix {
+foreign class Matrix {
   // Matrix, 4x4 components, column major, OpenGL style, right-handed
   // Matrix first row (4 components)
   foreign m0
@@ -87,9 +90,10 @@ class Matrix {
   // Matrix fourth row (4 components)
   foreign m15
   foreign m15 = (m15)
+  construct new(m0, m4, m8, m12, m1, m5, m9, m13, m2, m6, m10, m14, m3, m7, m11, m15)
 }
 
-class Color {
+foreign class Color {
   // Color, 4 components, R8G8B8A8 (32bit)
   // Color red value
   foreign r
@@ -103,9 +107,10 @@ class Color {
   // Color alpha value
   foreign a
   foreign a = (a)
+  construct new(r, g, b, a)
 }
 
-class Rectangle {
+foreign class Rectangle {
   // Rectangle, 4 components
   // Rectangle top-left corner position x
   foreign x
@@ -119,9 +124,10 @@ class Rectangle {
   // Rectangle height
   foreign height
   foreign height = (height)
+  construct new(x, y, width, height)
 }
 
-class Image {
+foreign class Image {
   // Image, pixel data stored in CPU memory (RAM)
   // Image raw data
   foreign data
@@ -138,9 +144,10 @@ class Image {
   // Data format (PixelFormat type)
   foreign format
   foreign format = (format)
+  construct new(data, width, height, mipmaps, format)
 }
 
-class Texture {
+foreign class Texture {
   // Texture, tex data stored in GPU memory (VRAM)
   // OpenGL texture id
   foreign id
@@ -157,9 +164,10 @@ class Texture {
   // Data format (PixelFormat type)
   foreign format
   foreign format = (format)
+  construct new(id, width, height, mipmaps, format)
 }
 
-class RenderTexture {
+foreign class RenderTexture {
   // RenderTexture, fbo for texture rendering
   // OpenGL framebuffer object id
   foreign id
@@ -170,9 +178,10 @@ class RenderTexture {
   // Depth buffer attachment texture
   foreign depth
   foreign depth = (depth)
+  construct new(id, texture, depth)
 }
 
-class NPatchInfo {
+foreign class NPatchInfo {
   // NPatchInfo, n-patch layout info
   // Texture source rectangle
   foreign source
@@ -192,9 +201,10 @@ class NPatchInfo {
   // Layout of the n-patch: 3x3, 1x3 or 3x1
   foreign layout
   foreign layout = (layout)
+  construct new(source, left, top, right, bottom, layout)
 }
 
-class GlyphInfo {
+foreign class GlyphInfo {
   // GlyphInfo, font characters glyphs info
   // Character value (Unicode)
   foreign value
@@ -211,9 +221,10 @@ class GlyphInfo {
   // Character image data
   foreign image
   foreign image = (image)
+  construct new(value, offsetX, offsetY, advanceX, image)
 }
 
-class Font {
+foreign class Font {
   // Font, font texture and GlyphInfo array data
   // Base size (default chars height)
   foreign baseSize
@@ -233,9 +244,10 @@ class Font {
   // Glyphs info data
   foreign glyphs
   foreign glyphs = (glyphs)
+  construct new(baseSize, glyphCount, glyphPadding, texture, recs, glyphs)
 }
 
-class Camera3D {
+foreign class Camera3D {
   // Camera, defines position/orientation in 3d space
   // Camera position
   foreign position
@@ -252,9 +264,10 @@ class Camera3D {
   // Camera projection: CAMERA_PERSPECTIVE or CAMERA_ORTHOGRAPHIC
   foreign projection
   foreign projection = (projection)
+  construct new(position, target, up, fovy, projection)
 }
 
-class Camera2D {
+foreign class Camera2D {
   // Camera2D, defines position/orientation in 2d space
   // Camera offset (screen space offset from window origin, unscaled by DPI, real pixel size)
   foreign offset
@@ -268,9 +281,10 @@ class Camera2D {
   // Camera zoom (scaling around target), must not be set to 0, set to 1.0f for no scale
   foreign zoom
   foreign zoom = (zoom)
+  construct new(offset, target, rotation, zoom)
 }
 
-class Mesh {
+foreign class Mesh {
   // Mesh, vertex data and vao/vbo
   // Number of vertices stored in arrays
   foreign vertexCount
@@ -320,9 +334,10 @@ class Mesh {
   // OpenGL Vertex Buffer Objects id (default vertex data)
   foreign vboId
   foreign vboId = (vboId)
+  construct new(vertexCount, triangleCount, vertices, texcoords, texcoords2, normals, tangents, colors, indices, boneCount, boneIndices, boneWeights, animVertices, animNormals, vaoId, vboId)
 }
 
-class Shader {
+foreign class Shader {
   // Shader
   // Shader program id
   foreign id
@@ -330,9 +345,10 @@ class Shader {
   // Shader locations array (RL_MAX_SHADER_LOCATIONS)
   foreign locs
   foreign locs = (locs)
+  construct new(id, locs)
 }
 
-class MaterialMap {
+foreign class MaterialMap {
   // MaterialMap
   // Material map texture
   foreign texture
@@ -343,9 +359,10 @@ class MaterialMap {
   // Material map value
   foreign value
   foreign value = (value)
+  construct new(texture, color, value)
 }
 
-class Material {
+foreign class Material {
   // Material, includes shader and maps
   // Material shader
   foreign shader
@@ -356,9 +373,10 @@ class Material {
   // Material generic parameters (if required)
   foreign params
   foreign params = (params)
+  construct new(shader, maps, params)
 }
 
-class Transform {
+foreign class Transform {
   // Transform, vertex transformation data
   // Translation
   foreign translation
@@ -369,9 +387,10 @@ class Transform {
   // Scale
   foreign scale
   foreign scale = (scale)
+  construct new(translation, rotation, scale)
 }
 
-class BoneInfo {
+foreign class BoneInfo {
   // Bone, skeletal animation bone
   // Bone name
   foreign name
@@ -379,9 +398,10 @@ class BoneInfo {
   // Bone parent
   foreign parent
   foreign parent = (parent)
+  construct new(name, parent)
 }
 
-class ModelSkeleton {
+foreign class ModelSkeleton {
   // Skeleton, animation bones hierarchy
   // Number of bones
   foreign boneCount
@@ -392,9 +412,10 @@ class ModelSkeleton {
   // Bones base transformation (Transform[])
   foreign bindPose
   foreign bindPose = (bindPose)
+  construct new(boneCount, bones, bindPose)
 }
 
-class Model {
+foreign class Model {
   // Model, meshes, materials and animation data
   // Local transform matrix
   foreign transform
@@ -423,9 +444,10 @@ class Model {
   // Bones animated transformation matrices
   foreign boneMatrices
   foreign boneMatrices = (boneMatrices)
+  construct new(transform, meshCount, materialCount, meshes, materials, meshMaterial, skeleton, currentPose, boneMatrices)
 }
 
-class ModelAnimation {
+foreign class ModelAnimation {
   // ModelAnimation, contains a full animation sequence
   // Animation name
   foreign name
@@ -439,9 +461,10 @@ class ModelAnimation {
   // Animation sequence keyframe poses [keyframe][pose]
   foreign keyframePoses
   foreign keyframePoses = (keyframePoses)
+  construct new(name, boneCount, keyframeCount, keyframePoses)
 }
 
-class Ray {
+foreign class Ray {
   // Ray, ray for raycasting
   // Ray position (origin)
   foreign position
@@ -449,9 +472,10 @@ class Ray {
   // Ray direction (normalized)
   foreign direction
   foreign direction = (direction)
+  construct new(position, direction)
 }
 
-class RayCollision {
+foreign class RayCollision {
   // RayCollision, ray hit information
   // Did the ray hit something?
   foreign hit
@@ -465,9 +489,10 @@ class RayCollision {
   // Surface normal of hit
   foreign normal
   foreign normal = (normal)
+  construct new(hit, distance, point, normal)
 }
 
-class BoundingBox {
+foreign class BoundingBox {
   // BoundingBox
   // Minimum vertex box-corner
   foreign min
@@ -475,9 +500,10 @@ class BoundingBox {
   // Maximum vertex box-corner
   foreign max
   foreign max = (max)
+  construct new(min, max)
 }
 
-class Wave {
+foreign class Wave {
   // Wave, audio wave data
   // Total number of frames (considering channels)
   foreign frameCount
@@ -494,9 +520,10 @@ class Wave {
   // Buffer data pointer
   foreign data
   foreign data = (data)
+  construct new(frameCount, sampleRate, sampleSize, channels, data)
 }
 
-class AudioStream {
+foreign class AudioStream {
   // AudioStream, custom audio stream
   // Pointer to internal data used by the audio system
   foreign buffer
@@ -513,9 +540,10 @@ class AudioStream {
   // Number of channels (1-mono, 2-stereo, ...)
   foreign channels
   foreign channels = (channels)
+  construct new(buffer, processor, sampleRate, sampleSize, channels)
 }
 
-class Sound {
+foreign class Sound {
   // Sound
   // Audio stream
   foreign stream
@@ -523,9 +551,10 @@ class Sound {
   // Total number of frames (considering channels)
   foreign frameCount
   foreign frameCount = (frameCount)
+  construct new(stream, frameCount)
 }
 
-class Music {
+foreign class Music {
   // Music, audio stream, anything longer than ~10 seconds should be streamed
   // Audio stream
   foreign stream
@@ -542,9 +571,10 @@ class Music {
   // Audio context data, depends on type
   foreign ctxData
   foreign ctxData = (ctxData)
+  construct new(stream, frameCount, looping, ctxType, ctxData)
 }
 
-class VrDeviceInfo {
+foreign class VrDeviceInfo {
   // VrDeviceInfo, Head-Mounted-Display device parameters
   // Horizontal resolution in pixels
   foreign hResolution
@@ -573,9 +603,10 @@ class VrDeviceInfo {
   // Chromatic aberration correction parameters
   foreign chromaAbCorrection
   foreign chromaAbCorrection = (chromaAbCorrection)
+  construct new(hResolution, vResolution, hScreenSize, vScreenSize, eyeToScreenDistance, lensSeparationDistance, interpupillaryDistance, lensDistortionValues, chromaAbCorrection)
 }
 
-class VrStereoConfig {
+foreign class VrStereoConfig {
   // VrStereoConfig, VR stereo rendering configuration for simulator
   // VR projection matrices (per eye)
   foreign projection
@@ -601,9 +632,10 @@ class VrStereoConfig {
   // VR distortion scale in
   foreign scaleIn
   foreign scaleIn = (scaleIn)
+  construct new(projection, viewOffset, leftLensCenter, rightLensCenter, leftScreenCenter, rightScreenCenter, scale, scaleIn)
 }
 
-class FilePathList {
+foreign class FilePathList {
   // File path list
   // Filepaths entries count
   foreign count
@@ -611,9 +643,10 @@ class FilePathList {
   // Filepaths entries
   foreign paths
   foreign paths = (paths)
+  construct new(count, paths)
 }
 
-class AutomationEvent {
+foreign class AutomationEvent {
   // Automation event
   // Event frame
   foreign frame
@@ -624,9 +657,10 @@ class AutomationEvent {
   // Event parameters (if required)
   foreign params
   foreign params = (params)
+  construct new(frame, type, params)
 }
 
-class AutomationEventList {
+foreign class AutomationEventList {
   // Automation event list
   // Events max entries (MAX_AUTOMATION_EVENTS)
   foreign capacity
@@ -637,5 +671,6 @@ class AutomationEventList {
   // Events entries
   foreign events
   foreign events = (events)
+  construct new(capacity, count, events)
 }
 
