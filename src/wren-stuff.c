@@ -3,6 +3,7 @@
 #include "stdio.h"
 #include <string.h>
 #include "foreign-classes.h"
+#include "bindings.c"
 
 static WrenHandle* mainClassHandle = NULL;
 static WrenHandle* mainLoopHandle = NULL;
@@ -93,7 +94,7 @@ WrenForeignClassMethods bindForeignClass(
   {
     printf("bind class %s\n", className);
     methods.allocate = vector2Allocate;
-    methods.finalize = vector2Finalize;
+    //methods.finalize = vector2Finalize;
   }
   else
   {
