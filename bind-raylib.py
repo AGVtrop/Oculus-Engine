@@ -32,6 +32,7 @@ with open("raylib/tools/rlparser/output/raylib_api.json", "r") as file:
 """
         include_code = f"\nvoid {s["name"]}Allocate(WrenVM* vm);\n"
         c_getset = ""
+        c_finalize = f"void {s["name"]}Finalize() {{ }}\n"
 
         made_allocation = False
         for f in data["structs"][i]["fields"]:
@@ -45,6 +46,12 @@ foreign {f["name"]} = ({f["name"]})
                 c_getset += f"""void {s["name"]}Get{f["name"].capitalize()}(WrenVM* vm) {{
     const {s["name"]}* {s["name"].lower()} = wrenGetSlotForeign(vm, 0);
     wrenSetSlot{wren_data_types[f["type"]].capitalize()}(vm, 0, {s["name"].lower()} -> {f["name"]});
+}}
+
+void {s["name"]}Set{f["name"].capitalize()}(WrenVM* vm) {{
+    {s["name"]}* {s["name"].lower()} = wrenGetSlotForeign(vm, 0);
+    {f["type"]} new{f["name"].capitalize()} = wrenGetSlot{wren_data_types[f["type"]].capitalize()}(vm, 1);
+    {s["name"].lower()} -> {f["name"]} = new{f["name"].capitalize()};
 }}
 """
                 include_code += f"void {s["name"]}Get{f["name"].capitalize()}(WrenVM* vm);\n"
@@ -62,6 +69,7 @@ foreign {f["name"]} = ({f["name"]})
             c_allocate += "\n}\n\n"
 
             c_bindings.append(c_allocate)
+            c_bindings.append(c_finalize)
             c_bindings.append(c_getset)
             include_bindings.append(include_code)
             bindings.append(string)

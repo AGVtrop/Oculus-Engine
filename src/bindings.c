@@ -10,13 +10,26 @@ void Vector2Allocate(WrenVM* vm) {
 
 }
 
+void Vector2Finalize() { }
 void Vector2GetX(WrenVM* vm) {
     const Vector2* vector2 = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, vector2 -> x);
 }
+
+void Vector2SetX(WrenVM* vm) {
+    Vector2* vector2 = wrenGetSlotForeign(vm, 0);
+    float newX = wrenGetSlotDouble(vm, 1);
+    vector2 -> x = newX;
+}
 void Vector2GetY(WrenVM* vm) {
     const Vector2* vector2 = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, vector2 -> y);
+}
+
+void Vector2SetY(WrenVM* vm) {
+    Vector2* vector2 = wrenGetSlotForeign(vm, 0);
+    float newY = wrenGetSlotDouble(vm, 1);
+    vector2 -> y = newY;
 }
 void Vector3Allocate(WrenVM* vm) {
     Vector3* vector3 = wrenSetSlotNewForeign(vm, 0, 0, sizeof(Vector3));
@@ -26,17 +39,36 @@ void Vector3Allocate(WrenVM* vm) {
 
 }
 
+void Vector3Finalize() { }
 void Vector3GetX(WrenVM* vm) {
     const Vector3* vector3 = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, vector3 -> x);
+}
+
+void Vector3SetX(WrenVM* vm) {
+    Vector3* vector3 = wrenGetSlotForeign(vm, 0);
+    float newX = wrenGetSlotDouble(vm, 1);
+    vector3 -> x = newX;
 }
 void Vector3GetY(WrenVM* vm) {
     const Vector3* vector3 = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, vector3 -> y);
 }
+
+void Vector3SetY(WrenVM* vm) {
+    Vector3* vector3 = wrenGetSlotForeign(vm, 0);
+    float newY = wrenGetSlotDouble(vm, 1);
+    vector3 -> y = newY;
+}
 void Vector3GetZ(WrenVM* vm) {
     const Vector3* vector3 = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, vector3 -> z);
+}
+
+void Vector3SetZ(WrenVM* vm) {
+    Vector3* vector3 = wrenGetSlotForeign(vm, 0);
+    float newZ = wrenGetSlotDouble(vm, 1);
+    vector3 -> z = newZ;
 }
 void Vector4Allocate(WrenVM* vm) {
     Vector4* vector4 = wrenSetSlotNewForeign(vm, 0, 0, sizeof(Vector4));
@@ -47,21 +79,46 @@ void Vector4Allocate(WrenVM* vm) {
 
 }
 
+void Vector4Finalize() { }
 void Vector4GetX(WrenVM* vm) {
     const Vector4* vector4 = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, vector4 -> x);
+}
+
+void Vector4SetX(WrenVM* vm) {
+    Vector4* vector4 = wrenGetSlotForeign(vm, 0);
+    float newX = wrenGetSlotDouble(vm, 1);
+    vector4 -> x = newX;
 }
 void Vector4GetY(WrenVM* vm) {
     const Vector4* vector4 = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, vector4 -> y);
 }
+
+void Vector4SetY(WrenVM* vm) {
+    Vector4* vector4 = wrenGetSlotForeign(vm, 0);
+    float newY = wrenGetSlotDouble(vm, 1);
+    vector4 -> y = newY;
+}
 void Vector4GetZ(WrenVM* vm) {
     const Vector4* vector4 = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, vector4 -> z);
 }
+
+void Vector4SetZ(WrenVM* vm) {
+    Vector4* vector4 = wrenGetSlotForeign(vm, 0);
+    float newZ = wrenGetSlotDouble(vm, 1);
+    vector4 -> z = newZ;
+}
 void Vector4GetW(WrenVM* vm) {
     const Vector4* vector4 = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, vector4 -> w);
+}
+
+void Vector4SetW(WrenVM* vm) {
+    Vector4* vector4 = wrenGetSlotForeign(vm, 0);
+    float newW = wrenGetSlotDouble(vm, 1);
+    vector4 -> w = newW;
 }
 void MatrixAllocate(WrenVM* vm) {
     Matrix* matrix = wrenSetSlotNewForeign(vm, 0, 0, sizeof(Matrix));
@@ -84,69 +141,166 @@ void MatrixAllocate(WrenVM* vm) {
 
 }
 
+void MatrixFinalize() { }
 void MatrixGetM0(WrenVM* vm) {
     const Matrix* matrix = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, matrix -> m0);
+}
+
+void MatrixSetM0(WrenVM* vm) {
+    Matrix* matrix = wrenGetSlotForeign(vm, 0);
+    float newM0 = wrenGetSlotDouble(vm, 1);
+    matrix -> m0 = newM0;
 }
 void MatrixGetM4(WrenVM* vm) {
     const Matrix* matrix = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, matrix -> m4);
 }
+
+void MatrixSetM4(WrenVM* vm) {
+    Matrix* matrix = wrenGetSlotForeign(vm, 0);
+    float newM4 = wrenGetSlotDouble(vm, 1);
+    matrix -> m4 = newM4;
+}
 void MatrixGetM8(WrenVM* vm) {
     const Matrix* matrix = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, matrix -> m8);
+}
+
+void MatrixSetM8(WrenVM* vm) {
+    Matrix* matrix = wrenGetSlotForeign(vm, 0);
+    float newM8 = wrenGetSlotDouble(vm, 1);
+    matrix -> m8 = newM8;
 }
 void MatrixGetM12(WrenVM* vm) {
     const Matrix* matrix = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, matrix -> m12);
 }
+
+void MatrixSetM12(WrenVM* vm) {
+    Matrix* matrix = wrenGetSlotForeign(vm, 0);
+    float newM12 = wrenGetSlotDouble(vm, 1);
+    matrix -> m12 = newM12;
+}
 void MatrixGetM1(WrenVM* vm) {
     const Matrix* matrix = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, matrix -> m1);
+}
+
+void MatrixSetM1(WrenVM* vm) {
+    Matrix* matrix = wrenGetSlotForeign(vm, 0);
+    float newM1 = wrenGetSlotDouble(vm, 1);
+    matrix -> m1 = newM1;
 }
 void MatrixGetM5(WrenVM* vm) {
     const Matrix* matrix = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, matrix -> m5);
 }
+
+void MatrixSetM5(WrenVM* vm) {
+    Matrix* matrix = wrenGetSlotForeign(vm, 0);
+    float newM5 = wrenGetSlotDouble(vm, 1);
+    matrix -> m5 = newM5;
+}
 void MatrixGetM9(WrenVM* vm) {
     const Matrix* matrix = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, matrix -> m9);
+}
+
+void MatrixSetM9(WrenVM* vm) {
+    Matrix* matrix = wrenGetSlotForeign(vm, 0);
+    float newM9 = wrenGetSlotDouble(vm, 1);
+    matrix -> m9 = newM9;
 }
 void MatrixGetM13(WrenVM* vm) {
     const Matrix* matrix = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, matrix -> m13);
 }
+
+void MatrixSetM13(WrenVM* vm) {
+    Matrix* matrix = wrenGetSlotForeign(vm, 0);
+    float newM13 = wrenGetSlotDouble(vm, 1);
+    matrix -> m13 = newM13;
+}
 void MatrixGetM2(WrenVM* vm) {
     const Matrix* matrix = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, matrix -> m2);
+}
+
+void MatrixSetM2(WrenVM* vm) {
+    Matrix* matrix = wrenGetSlotForeign(vm, 0);
+    float newM2 = wrenGetSlotDouble(vm, 1);
+    matrix -> m2 = newM2;
 }
 void MatrixGetM6(WrenVM* vm) {
     const Matrix* matrix = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, matrix -> m6);
 }
+
+void MatrixSetM6(WrenVM* vm) {
+    Matrix* matrix = wrenGetSlotForeign(vm, 0);
+    float newM6 = wrenGetSlotDouble(vm, 1);
+    matrix -> m6 = newM6;
+}
 void MatrixGetM10(WrenVM* vm) {
     const Matrix* matrix = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, matrix -> m10);
+}
+
+void MatrixSetM10(WrenVM* vm) {
+    Matrix* matrix = wrenGetSlotForeign(vm, 0);
+    float newM10 = wrenGetSlotDouble(vm, 1);
+    matrix -> m10 = newM10;
 }
 void MatrixGetM14(WrenVM* vm) {
     const Matrix* matrix = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, matrix -> m14);
 }
+
+void MatrixSetM14(WrenVM* vm) {
+    Matrix* matrix = wrenGetSlotForeign(vm, 0);
+    float newM14 = wrenGetSlotDouble(vm, 1);
+    matrix -> m14 = newM14;
+}
 void MatrixGetM3(WrenVM* vm) {
     const Matrix* matrix = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, matrix -> m3);
+}
+
+void MatrixSetM3(WrenVM* vm) {
+    Matrix* matrix = wrenGetSlotForeign(vm, 0);
+    float newM3 = wrenGetSlotDouble(vm, 1);
+    matrix -> m3 = newM3;
 }
 void MatrixGetM7(WrenVM* vm) {
     const Matrix* matrix = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, matrix -> m7);
 }
+
+void MatrixSetM7(WrenVM* vm) {
+    Matrix* matrix = wrenGetSlotForeign(vm, 0);
+    float newM7 = wrenGetSlotDouble(vm, 1);
+    matrix -> m7 = newM7;
+}
 void MatrixGetM11(WrenVM* vm) {
     const Matrix* matrix = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, matrix -> m11);
 }
+
+void MatrixSetM11(WrenVM* vm) {
+    Matrix* matrix = wrenGetSlotForeign(vm, 0);
+    float newM11 = wrenGetSlotDouble(vm, 1);
+    matrix -> m11 = newM11;
+}
 void MatrixGetM15(WrenVM* vm) {
     const Matrix* matrix = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, matrix -> m15);
+}
+
+void MatrixSetM15(WrenVM* vm) {
+    Matrix* matrix = wrenGetSlotForeign(vm, 0);
+    float newM15 = wrenGetSlotDouble(vm, 1);
+    matrix -> m15 = newM15;
 }
 void RectangleAllocate(WrenVM* vm) {
     Rectangle* rectangle = wrenSetSlotNewForeign(vm, 0, 0, sizeof(Rectangle));
@@ -157,21 +311,46 @@ void RectangleAllocate(WrenVM* vm) {
 
 }
 
+void RectangleFinalize() { }
 void RectangleGetX(WrenVM* vm) {
     const Rectangle* rectangle = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, rectangle -> x);
+}
+
+void RectangleSetX(WrenVM* vm) {
+    Rectangle* rectangle = wrenGetSlotForeign(vm, 0);
+    float newX = wrenGetSlotDouble(vm, 1);
+    rectangle -> x = newX;
 }
 void RectangleGetY(WrenVM* vm) {
     const Rectangle* rectangle = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, rectangle -> y);
 }
+
+void RectangleSetY(WrenVM* vm) {
+    Rectangle* rectangle = wrenGetSlotForeign(vm, 0);
+    float newY = wrenGetSlotDouble(vm, 1);
+    rectangle -> y = newY;
+}
 void RectangleGetWidth(WrenVM* vm) {
     const Rectangle* rectangle = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, rectangle -> width);
 }
+
+void RectangleSetWidth(WrenVM* vm) {
+    Rectangle* rectangle = wrenGetSlotForeign(vm, 0);
+    float newWidth = wrenGetSlotDouble(vm, 1);
+    rectangle -> width = newWidth;
+}
 void RectangleGetHeight(WrenVM* vm) {
     const Rectangle* rectangle = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, rectangle -> height);
+}
+
+void RectangleSetHeight(WrenVM* vm) {
+    Rectangle* rectangle = wrenGetSlotForeign(vm, 0);
+    float newHeight = wrenGetSlotDouble(vm, 1);
+    rectangle -> height = newHeight;
 }
 void ImageAllocate(WrenVM* vm) {
     Image* image = wrenSetSlotNewForeign(vm, 0, 0, sizeof(Image));
@@ -183,21 +362,46 @@ void ImageAllocate(WrenVM* vm) {
 
 }
 
+void ImageFinalize() { }
 void ImageGetWidth(WrenVM* vm) {
     const Image* image = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, image -> width);
+}
+
+void ImageSetWidth(WrenVM* vm) {
+    Image* image = wrenGetSlotForeign(vm, 0);
+    int newWidth = wrenGetSlotDouble(vm, 1);
+    image -> width = newWidth;
 }
 void ImageGetHeight(WrenVM* vm) {
     const Image* image = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, image -> height);
 }
+
+void ImageSetHeight(WrenVM* vm) {
+    Image* image = wrenGetSlotForeign(vm, 0);
+    int newHeight = wrenGetSlotDouble(vm, 1);
+    image -> height = newHeight;
+}
 void ImageGetMipmaps(WrenVM* vm) {
     const Image* image = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, image -> mipmaps);
 }
+
+void ImageSetMipmaps(WrenVM* vm) {
+    Image* image = wrenGetSlotForeign(vm, 0);
+    int newMipmaps = wrenGetSlotDouble(vm, 1);
+    image -> mipmaps = newMipmaps;
+}
 void ImageGetFormat(WrenVM* vm) {
     const Image* image = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, image -> format);
+}
+
+void ImageSetFormat(WrenVM* vm) {
+    Image* image = wrenGetSlotForeign(vm, 0);
+    int newFormat = wrenGetSlotDouble(vm, 1);
+    image -> format = newFormat;
 }
 void TextureAllocate(WrenVM* vm) {
     Texture* texture = wrenSetSlotNewForeign(vm, 0, 0, sizeof(Texture));
@@ -209,21 +413,46 @@ void TextureAllocate(WrenVM* vm) {
 
 }
 
+void TextureFinalize() { }
 void TextureGetWidth(WrenVM* vm) {
     const Texture* texture = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, texture -> width);
+}
+
+void TextureSetWidth(WrenVM* vm) {
+    Texture* texture = wrenGetSlotForeign(vm, 0);
+    int newWidth = wrenGetSlotDouble(vm, 1);
+    texture -> width = newWidth;
 }
 void TextureGetHeight(WrenVM* vm) {
     const Texture* texture = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, texture -> height);
 }
+
+void TextureSetHeight(WrenVM* vm) {
+    Texture* texture = wrenGetSlotForeign(vm, 0);
+    int newHeight = wrenGetSlotDouble(vm, 1);
+    texture -> height = newHeight;
+}
 void TextureGetMipmaps(WrenVM* vm) {
     const Texture* texture = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, texture -> mipmaps);
 }
+
+void TextureSetMipmaps(WrenVM* vm) {
+    Texture* texture = wrenGetSlotForeign(vm, 0);
+    int newMipmaps = wrenGetSlotDouble(vm, 1);
+    texture -> mipmaps = newMipmaps;
+}
 void TextureGetFormat(WrenVM* vm) {
     const Texture* texture = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, texture -> format);
+}
+
+void TextureSetFormat(WrenVM* vm) {
+    Texture* texture = wrenGetSlotForeign(vm, 0);
+    int newFormat = wrenGetSlotDouble(vm, 1);
+    texture -> format = newFormat;
 }
 void NPatchInfoAllocate(WrenVM* vm) {
     NPatchInfo* npatchinfo = wrenSetSlotNewForeign(vm, 0, 0, sizeof(NPatchInfo));
@@ -236,25 +465,56 @@ void NPatchInfoAllocate(WrenVM* vm) {
 
 }
 
+void NPatchInfoFinalize() { }
 void NPatchInfoGetLeft(WrenVM* vm) {
     const NPatchInfo* npatchinfo = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, npatchinfo -> left);
+}
+
+void NPatchInfoSetLeft(WrenVM* vm) {
+    NPatchInfo* npatchinfo = wrenGetSlotForeign(vm, 0);
+    int newLeft = wrenGetSlotDouble(vm, 1);
+    npatchinfo -> left = newLeft;
 }
 void NPatchInfoGetTop(WrenVM* vm) {
     const NPatchInfo* npatchinfo = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, npatchinfo -> top);
 }
+
+void NPatchInfoSetTop(WrenVM* vm) {
+    NPatchInfo* npatchinfo = wrenGetSlotForeign(vm, 0);
+    int newTop = wrenGetSlotDouble(vm, 1);
+    npatchinfo -> top = newTop;
+}
 void NPatchInfoGetRight(WrenVM* vm) {
     const NPatchInfo* npatchinfo = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, npatchinfo -> right);
+}
+
+void NPatchInfoSetRight(WrenVM* vm) {
+    NPatchInfo* npatchinfo = wrenGetSlotForeign(vm, 0);
+    int newRight = wrenGetSlotDouble(vm, 1);
+    npatchinfo -> right = newRight;
 }
 void NPatchInfoGetBottom(WrenVM* vm) {
     const NPatchInfo* npatchinfo = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, npatchinfo -> bottom);
 }
+
+void NPatchInfoSetBottom(WrenVM* vm) {
+    NPatchInfo* npatchinfo = wrenGetSlotForeign(vm, 0);
+    int newBottom = wrenGetSlotDouble(vm, 1);
+    npatchinfo -> bottom = newBottom;
+}
 void NPatchInfoGetLayout(WrenVM* vm) {
     const NPatchInfo* npatchinfo = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, npatchinfo -> layout);
+}
+
+void NPatchInfoSetLayout(WrenVM* vm) {
+    NPatchInfo* npatchinfo = wrenGetSlotForeign(vm, 0);
+    int newLayout = wrenGetSlotDouble(vm, 1);
+    npatchinfo -> layout = newLayout;
 }
 void GlyphInfoAllocate(WrenVM* vm) {
     GlyphInfo* glyphinfo = wrenSetSlotNewForeign(vm, 0, 0, sizeof(GlyphInfo));
@@ -266,21 +526,46 @@ void GlyphInfoAllocate(WrenVM* vm) {
 
 }
 
+void GlyphInfoFinalize() { }
 void GlyphInfoGetValue(WrenVM* vm) {
     const GlyphInfo* glyphinfo = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, glyphinfo -> value);
+}
+
+void GlyphInfoSetValue(WrenVM* vm) {
+    GlyphInfo* glyphinfo = wrenGetSlotForeign(vm, 0);
+    int newValue = wrenGetSlotDouble(vm, 1);
+    glyphinfo -> value = newValue;
 }
 void GlyphInfoGetOffsetx(WrenVM* vm) {
     const GlyphInfo* glyphinfo = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, glyphinfo -> offsetX);
 }
+
+void GlyphInfoSetOffsetx(WrenVM* vm) {
+    GlyphInfo* glyphinfo = wrenGetSlotForeign(vm, 0);
+    int newOffsetx = wrenGetSlotDouble(vm, 1);
+    glyphinfo -> offsetX = newOffsetx;
+}
 void GlyphInfoGetOffsety(WrenVM* vm) {
     const GlyphInfo* glyphinfo = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, glyphinfo -> offsetY);
 }
+
+void GlyphInfoSetOffsety(WrenVM* vm) {
+    GlyphInfo* glyphinfo = wrenGetSlotForeign(vm, 0);
+    int newOffsety = wrenGetSlotDouble(vm, 1);
+    glyphinfo -> offsetY = newOffsety;
+}
 void GlyphInfoGetAdvancex(WrenVM* vm) {
     const GlyphInfo* glyphinfo = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, glyphinfo -> advanceX);
+}
+
+void GlyphInfoSetAdvancex(WrenVM* vm) {
+    GlyphInfo* glyphinfo = wrenGetSlotForeign(vm, 0);
+    int newAdvancex = wrenGetSlotDouble(vm, 1);
+    glyphinfo -> advanceX = newAdvancex;
 }
 void FontAllocate(WrenVM* vm) {
     Font* font = wrenSetSlotNewForeign(vm, 0, 0, sizeof(Font));
@@ -293,17 +578,36 @@ void FontAllocate(WrenVM* vm) {
 
 }
 
+void FontFinalize() { }
 void FontGetBasesize(WrenVM* vm) {
     const Font* font = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, font -> baseSize);
+}
+
+void FontSetBasesize(WrenVM* vm) {
+    Font* font = wrenGetSlotForeign(vm, 0);
+    int newBasesize = wrenGetSlotDouble(vm, 1);
+    font -> baseSize = newBasesize;
 }
 void FontGetGlyphcount(WrenVM* vm) {
     const Font* font = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, font -> glyphCount);
 }
+
+void FontSetGlyphcount(WrenVM* vm) {
+    Font* font = wrenGetSlotForeign(vm, 0);
+    int newGlyphcount = wrenGetSlotDouble(vm, 1);
+    font -> glyphCount = newGlyphcount;
+}
 void FontGetGlyphpadding(WrenVM* vm) {
     const Font* font = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, font -> glyphPadding);
+}
+
+void FontSetGlyphpadding(WrenVM* vm) {
+    Font* font = wrenGetSlotForeign(vm, 0);
+    int newGlyphpadding = wrenGetSlotDouble(vm, 1);
+    font -> glyphPadding = newGlyphpadding;
 }
 void Camera3DAllocate(WrenVM* vm) {
     Camera3D* camera3d = wrenSetSlotNewForeign(vm, 0, 0, sizeof(Camera3D));
@@ -315,13 +619,26 @@ void Camera3DAllocate(WrenVM* vm) {
 
 }
 
+void Camera3DFinalize() { }
 void Camera3DGetFovy(WrenVM* vm) {
     const Camera3D* camera3d = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, camera3d -> fovy);
 }
+
+void Camera3DSetFovy(WrenVM* vm) {
+    Camera3D* camera3d = wrenGetSlotForeign(vm, 0);
+    float newFovy = wrenGetSlotDouble(vm, 1);
+    camera3d -> fovy = newFovy;
+}
 void Camera3DGetProjection(WrenVM* vm) {
     const Camera3D* camera3d = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, camera3d -> projection);
+}
+
+void Camera3DSetProjection(WrenVM* vm) {
+    Camera3D* camera3d = wrenGetSlotForeign(vm, 0);
+    int newProjection = wrenGetSlotDouble(vm, 1);
+    camera3d -> projection = newProjection;
 }
 void Camera2DAllocate(WrenVM* vm) {
     Camera2D* camera2d = wrenSetSlotNewForeign(vm, 0, 0, sizeof(Camera2D));
@@ -332,13 +649,26 @@ void Camera2DAllocate(WrenVM* vm) {
 
 }
 
+void Camera2DFinalize() { }
 void Camera2DGetRotation(WrenVM* vm) {
     const Camera2D* camera2d = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, camera2d -> rotation);
 }
+
+void Camera2DSetRotation(WrenVM* vm) {
+    Camera2D* camera2d = wrenGetSlotForeign(vm, 0);
+    float newRotation = wrenGetSlotDouble(vm, 1);
+    camera2d -> rotation = newRotation;
+}
 void Camera2DGetZoom(WrenVM* vm) {
     const Camera2D* camera2d = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, camera2d -> zoom);
+}
+
+void Camera2DSetZoom(WrenVM* vm) {
+    Camera2D* camera2d = wrenGetSlotForeign(vm, 0);
+    float newZoom = wrenGetSlotDouble(vm, 1);
+    camera2d -> zoom = newZoom;
 }
 void MeshAllocate(WrenVM* vm) {
     Mesh* mesh = wrenSetSlotNewForeign(vm, 0, 0, sizeof(Mesh));
@@ -361,17 +691,36 @@ void MeshAllocate(WrenVM* vm) {
 
 }
 
+void MeshFinalize() { }
 void MeshGetVertexcount(WrenVM* vm) {
     const Mesh* mesh = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, mesh -> vertexCount);
+}
+
+void MeshSetVertexcount(WrenVM* vm) {
+    Mesh* mesh = wrenGetSlotForeign(vm, 0);
+    int newVertexcount = wrenGetSlotDouble(vm, 1);
+    mesh -> vertexCount = newVertexcount;
 }
 void MeshGetTrianglecount(WrenVM* vm) {
     const Mesh* mesh = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, mesh -> triangleCount);
 }
+
+void MeshSetTrianglecount(WrenVM* vm) {
+    Mesh* mesh = wrenGetSlotForeign(vm, 0);
+    int newTrianglecount = wrenGetSlotDouble(vm, 1);
+    mesh -> triangleCount = newTrianglecount;
+}
 void MeshGetBonecount(WrenVM* vm) {
     const Mesh* mesh = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, mesh -> boneCount);
+}
+
+void MeshSetBonecount(WrenVM* vm) {
+    Mesh* mesh = wrenGetSlotForeign(vm, 0);
+    int newBonecount = wrenGetSlotDouble(vm, 1);
+    mesh -> boneCount = newBonecount;
 }
 void MaterialMapAllocate(WrenVM* vm) {
     MaterialMap* materialmap = wrenSetSlotNewForeign(vm, 0, 0, sizeof(MaterialMap));
@@ -381,9 +730,16 @@ void MaterialMapAllocate(WrenVM* vm) {
 
 }
 
+void MaterialMapFinalize() { }
 void MaterialMapGetValue(WrenVM* vm) {
     const MaterialMap* materialmap = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, materialmap -> value);
+}
+
+void MaterialMapSetValue(WrenVM* vm) {
+    MaterialMap* materialmap = wrenGetSlotForeign(vm, 0);
+    float newValue = wrenGetSlotDouble(vm, 1);
+    materialmap -> value = newValue;
 }
 void BoneInfoAllocate(WrenVM* vm) {
     BoneInfo* boneinfo = wrenSetSlotNewForeign(vm, 0, 0, sizeof(BoneInfo));
@@ -392,9 +748,16 @@ void BoneInfoAllocate(WrenVM* vm) {
 
 }
 
+void BoneInfoFinalize() { }
 void BoneInfoGetParent(WrenVM* vm) {
     const BoneInfo* boneinfo = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, boneinfo -> parent);
+}
+
+void BoneInfoSetParent(WrenVM* vm) {
+    BoneInfo* boneinfo = wrenGetSlotForeign(vm, 0);
+    int newParent = wrenGetSlotDouble(vm, 1);
+    boneinfo -> parent = newParent;
 }
 void ModelAllocate(WrenVM* vm) {
     Model* model = wrenSetSlotNewForeign(vm, 0, 0, sizeof(Model));
@@ -410,13 +773,26 @@ void ModelAllocate(WrenVM* vm) {
 
 }
 
+void ModelFinalize() { }
 void ModelGetMeshcount(WrenVM* vm) {
     const Model* model = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, model -> meshCount);
 }
+
+void ModelSetMeshcount(WrenVM* vm) {
+    Model* model = wrenGetSlotForeign(vm, 0);
+    int newMeshcount = wrenGetSlotDouble(vm, 1);
+    model -> meshCount = newMeshcount;
+}
 void ModelGetMaterialcount(WrenVM* vm) {
     const Model* model = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, model -> materialCount);
+}
+
+void ModelSetMaterialcount(WrenVM* vm) {
+    Model* model = wrenGetSlotForeign(vm, 0);
+    int newMaterialcount = wrenGetSlotDouble(vm, 1);
+    model -> materialCount = newMaterialcount;
 }
 void ModelAnimationAllocate(WrenVM* vm) {
     ModelAnimation* modelanimation = wrenSetSlotNewForeign(vm, 0, 0, sizeof(ModelAnimation));
@@ -427,9 +803,16 @@ void ModelAnimationAllocate(WrenVM* vm) {
 
 }
 
+void ModelAnimationFinalize() { }
 void ModelAnimationGetKeyframecount(WrenVM* vm) {
     const ModelAnimation* modelanimation = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, modelanimation -> keyframeCount);
+}
+
+void ModelAnimationSetKeyframecount(WrenVM* vm) {
+    ModelAnimation* modelanimation = wrenGetSlotForeign(vm, 0);
+    int newKeyframecount = wrenGetSlotDouble(vm, 1);
+    modelanimation -> keyframeCount = newKeyframecount;
 }
 void RayCollisionAllocate(WrenVM* vm) {
     RayCollision* raycollision = wrenSetSlotNewForeign(vm, 0, 0, sizeof(RayCollision));
@@ -440,13 +823,26 @@ void RayCollisionAllocate(WrenVM* vm) {
 
 }
 
+void RayCollisionFinalize() { }
 void RayCollisionGetHit(WrenVM* vm) {
     const RayCollision* raycollision = wrenGetSlotForeign(vm, 0);
     wrenSetSlotBool(vm, 0, raycollision -> hit);
 }
+
+void RayCollisionSetHit(WrenVM* vm) {
+    RayCollision* raycollision = wrenGetSlotForeign(vm, 0);
+    bool newHit = wrenGetSlotBool(vm, 1);
+    raycollision -> hit = newHit;
+}
 void RayCollisionGetDistance(WrenVM* vm) {
     const RayCollision* raycollision = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, raycollision -> distance);
+}
+
+void RayCollisionSetDistance(WrenVM* vm) {
+    RayCollision* raycollision = wrenGetSlotForeign(vm, 0);
+    float newDistance = wrenGetSlotDouble(vm, 1);
+    raycollision -> distance = newDistance;
 }
 void MusicAllocate(WrenVM* vm) {
     Music* music = wrenSetSlotNewForeign(vm, 0, 0, sizeof(Music));
@@ -458,13 +854,26 @@ void MusicAllocate(WrenVM* vm) {
 
 }
 
+void MusicFinalize() { }
 void MusicGetLooping(WrenVM* vm) {
     const Music* music = wrenGetSlotForeign(vm, 0);
     wrenSetSlotBool(vm, 0, music -> looping);
 }
+
+void MusicSetLooping(WrenVM* vm) {
+    Music* music = wrenGetSlotForeign(vm, 0);
+    bool newLooping = wrenGetSlotBool(vm, 1);
+    music -> looping = newLooping;
+}
 void MusicGetCtxtype(WrenVM* vm) {
     const Music* music = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, music -> ctxType);
+}
+
+void MusicSetCtxtype(WrenVM* vm) {
+    Music* music = wrenGetSlotForeign(vm, 0);
+    int newCtxtype = wrenGetSlotDouble(vm, 1);
+    music -> ctxType = newCtxtype;
 }
 void VrDeviceInfoAllocate(WrenVM* vm) {
     VrDeviceInfo* vrdeviceinfo = wrenSetSlotNewForeign(vm, 0, 0, sizeof(VrDeviceInfo));
@@ -480,31 +889,74 @@ void VrDeviceInfoAllocate(WrenVM* vm) {
 
 }
 
+void VrDeviceInfoFinalize() { }
 void VrDeviceInfoGetHresolution(WrenVM* vm) {
     const VrDeviceInfo* vrdeviceinfo = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, vrdeviceinfo -> hResolution);
+}
+
+void VrDeviceInfoSetHresolution(WrenVM* vm) {
+    VrDeviceInfo* vrdeviceinfo = wrenGetSlotForeign(vm, 0);
+    int newHresolution = wrenGetSlotDouble(vm, 1);
+    vrdeviceinfo -> hResolution = newHresolution;
 }
 void VrDeviceInfoGetVresolution(WrenVM* vm) {
     const VrDeviceInfo* vrdeviceinfo = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, vrdeviceinfo -> vResolution);
 }
+
+void VrDeviceInfoSetVresolution(WrenVM* vm) {
+    VrDeviceInfo* vrdeviceinfo = wrenGetSlotForeign(vm, 0);
+    int newVresolution = wrenGetSlotDouble(vm, 1);
+    vrdeviceinfo -> vResolution = newVresolution;
+}
 void VrDeviceInfoGetHscreensize(WrenVM* vm) {
     const VrDeviceInfo* vrdeviceinfo = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, vrdeviceinfo -> hScreenSize);
+}
+
+void VrDeviceInfoSetHscreensize(WrenVM* vm) {
+    VrDeviceInfo* vrdeviceinfo = wrenGetSlotForeign(vm, 0);
+    float newHscreensize = wrenGetSlotDouble(vm, 1);
+    vrdeviceinfo -> hScreenSize = newHscreensize;
 }
 void VrDeviceInfoGetVscreensize(WrenVM* vm) {
     const VrDeviceInfo* vrdeviceinfo = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, vrdeviceinfo -> vScreenSize);
 }
+
+void VrDeviceInfoSetVscreensize(WrenVM* vm) {
+    VrDeviceInfo* vrdeviceinfo = wrenGetSlotForeign(vm, 0);
+    float newVscreensize = wrenGetSlotDouble(vm, 1);
+    vrdeviceinfo -> vScreenSize = newVscreensize;
+}
 void VrDeviceInfoGetEyetoscreendistance(WrenVM* vm) {
     const VrDeviceInfo* vrdeviceinfo = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, vrdeviceinfo -> eyeToScreenDistance);
+}
+
+void VrDeviceInfoSetEyetoscreendistance(WrenVM* vm) {
+    VrDeviceInfo* vrdeviceinfo = wrenGetSlotForeign(vm, 0);
+    float newEyetoscreendistance = wrenGetSlotDouble(vm, 1);
+    vrdeviceinfo -> eyeToScreenDistance = newEyetoscreendistance;
 }
 void VrDeviceInfoGetLensseparationdistance(WrenVM* vm) {
     const VrDeviceInfo* vrdeviceinfo = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, vrdeviceinfo -> lensSeparationDistance);
 }
+
+void VrDeviceInfoSetLensseparationdistance(WrenVM* vm) {
+    VrDeviceInfo* vrdeviceinfo = wrenGetSlotForeign(vm, 0);
+    float newLensseparationdistance = wrenGetSlotDouble(vm, 1);
+    vrdeviceinfo -> lensSeparationDistance = newLensseparationdistance;
+}
 void VrDeviceInfoGetInterpupillarydistance(WrenVM* vm) {
     const VrDeviceInfo* vrdeviceinfo = wrenGetSlotForeign(vm, 0);
     wrenSetSlotDouble(vm, 0, vrdeviceinfo -> interpupillaryDistance);
+}
+
+void VrDeviceInfoSetInterpupillarydistance(WrenVM* vm) {
+    VrDeviceInfo* vrdeviceinfo = wrenGetSlotForeign(vm, 0);
+    float newInterpupillarydistance = wrenGetSlotDouble(vm, 1);
+    vrdeviceinfo -> interpupillaryDistance = newInterpupillarydistance;
 }
