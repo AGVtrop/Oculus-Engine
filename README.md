@@ -4,7 +4,7 @@ A tiny game engine combining the awesome Raylib and Wren projects.
 ![Alt text](./docs-images/image.png)
 
 ## What can it do?
-For now not much, except turning your laptop into a lap warmer. This early build lacks the C bindings for Wren to make it useful
+For now not much, except turning your laptop into a lap warmer. This early build lacks the C bindings for Raylib to make it useful
 
 ## What has been done?
 - Wren virtual machine running a main game loop (C calling Wren)
@@ -30,3 +30,13 @@ Running the main executable will automatically load the load.wren game script
 
 ## Building
 Assuming you're on Linux x86 architecture, and have GCC, the `./compile.sh` should work
+
+## Resources I've used to build this project
+https://wren.io/embedding/
+
+https://nelari.us/post/wren-embedding-1/
+
+https://github.com/nesbox/TIC-80/blob/main/src/api/wren.c
+
+## AI disclosure
+Has only been used for debugging when I got stuck, either help with compiling because of my inexperience with the C programming lanugage or simple issues I couldn't find myself, such as Wren not working because when I've imported a file, I didn't import the class :P
